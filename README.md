@@ -1,10 +1,35 @@
-# agentcad
+# agentcad-view
 
-**CAD tool for AI agents.** Give your coding agent the ability to design 3D models.
+**Fork of [agentcad](https://github.com/jdilla1277/agentcad) with per-part color support in the 3D viewer.**
 
-Your agent writes CadQuery or build123d Python scripts. agentcad handles execution, STEP export, PNG rendering, mesh export (STL/GLB/OBJ), geometric metrics, validation, diffing, and browser preview. All command output is structured JSON.
+CAD tool for AI agents. Your agent writes CadQuery or build123d Python scripts.
+agentcad handles execution, STEP export, mesh export (STL/GLB/OBJ), geometric
+metrics, validation, diffing, and browser preview. All command output is
+structured JSON.
 
-agentcad is open source under the Apache License 2.0. It runs locally and requires no signup.
+### What is different in this fork
+
+The `viewer.html` (three.js browser preview) preserves the per-solid palette
+colors from the GLB export in single-A, single-B, and side-by-side modes.
+The original version overrides all mesh materials with a uniform silver color,
+making multi-part assemblies appear fused.
+
+**Before:** Every model rendered in uniform silver regardless of part count.
+**After:** Each solid in the GLB gets a distinct palette color (steel blue,
+coral red, forest green, etc.) so multi-part assemblies are visually
+distinguishable at a glance. Overlay diff mode continues to use green/red
+tinting as before.
+
+Change is in `src/agentcad/commands/view.py` lines 305 and 343-346.
+
+### Additional documentation
+
+- **[AGENTCAD_ARCHITECTURE.md](AGENTCAD_ARCHITECTURE.md)** -- Internal
+  architecture, execution flow, injected globals, and operational details
+  for AI agents writing scripts.
+- **[AI_CAD_COMMUNICATION.md](AI_CAD_COMMUNICATION.md)** -- Techniques for
+  communicating CAD intent to an AI agent: parametric dimensioning, topology
+  reports, metric deltas, feature tagging, and multimodal workflows.
 
 ## Quick start
 
