@@ -40,3 +40,9 @@ pytest
 - Do not add internal PRDs, roadmap notes, marketing drafts, feedback logs, secrets, or private operational context.
 - Keep examples and docs safe for public users.
 - Keep generated artifacts out of git unless they are intentional fixtures.
+
+
+## AI agent
+
+Read AGENTCAD_ARCHITECTURE.md
+
